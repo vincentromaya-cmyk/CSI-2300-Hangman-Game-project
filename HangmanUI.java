@@ -26,7 +26,11 @@ public class HangmanUI extends JFrame {
     private final JTextField letterField;
     private final JButton guessButton;
     private final JButton newGameButton;
-
+    
+ /**
+ *
+ * Words I have chosen for the Hangman game (words you will see)
+ */
     private final String[] words = {
         "computer", "programming", "java",
         "keyboard", "software", "hangman", "bug", "variable", "function", "loop", "string", "array", "list", "operator",
@@ -82,7 +86,7 @@ public class HangmanUI extends JFrame {
 
         // The buttons.
         guessButton = new JButton("Guess");
-        newGameButton = new JButton("New Game");
+        newGameButton = new JButton("Start New Game");
 
         // The input from the player.
         JPanel inputPanel = new JPanel();
@@ -132,7 +136,7 @@ public class HangmanUI extends JFrame {
         letterField.setEnabled(true);
         guessButton.setEnabled(true);
 
-        statusLabel.setText("Guess a letter!");
+        statusLabel.setText("Take a guess");
 
         updateDisplay();
 
@@ -147,7 +151,7 @@ public class HangmanUI extends JFrame {
         // Checks that the player enters one letter.
         if (!input.matches("[a-zA-Z]")) {
             statusLabel.setText(
-                    "Please enter one letter from A to Z.");
+                    "Please enter a letter from A to Z please.");
             return;
         }
 
@@ -156,7 +160,7 @@ public class HangmanUI extends JFrame {
         // Checks whether the letter was already guessed.
         if (!game.guessLetter(letter)) {
             statusLabel.setText(
-                    "You already guessed that letter!");
+                    "Why did you use that letter AGAIN?!");
             letterField.setText("");
             return;
         }
@@ -166,16 +170,16 @@ public class HangmanUI extends JFrame {
         // Checks whether the player won or lost.
         if (game.hasWon()) {
 
-            statusLabel.setText("You win! Great job!");
+            statusLabel.setText("You won!");
 
         } else if (game.getIncorrectGuesses() >= 6) {
 
             statusLabel.setText(
-                    "Game over! Word: " + game.getSecretWord());
+                    "You suck! the Word was: " + game.getSecretWord());
 
         } else {
 
-            statusLabel.setText("Guess processed! Keep going.");
+            statusLabel.setText("Your guess was entered");
         }
 
         // Refreshes information displayed on screen.
@@ -213,5 +217,4 @@ public class HangmanUI extends JFrame {
             window.setVisible(true);
         });
     }
-
 }
